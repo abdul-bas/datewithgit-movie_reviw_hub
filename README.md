@@ -9,7 +9,8 @@
   <img src="https://img.shields.io/badge/platform-Flutter-02569B?logo=flutter&logoColor=white" alt="Platform">
   <img src="https://img.shields.io/badge/language-Dart-0175C2?logo=dart&logoColor=white" alt="Language">
   <img src="https://img.shields.io/badge/database-Hive-FFA500" alt="Database">
- 
+  <img src="https://img.shields.io/badge/license-private-lightgrey" alt="License">
+  <img src="https://img.shields.io/github/last-commit/your-username/MovieReviewHub" alt="Last Commit">
 </p>
 
 <p align="center">
@@ -22,7 +23,7 @@ A Flutter-based movie discovery and review application that helps users decide w
 
 MovieReviewHub is a mobile-first movie review application built to solve a familiar problem: deciding what to watch, and whether it's worth watching, before committing the time.
 
-The platform pairs an **admin-managed content catalog** — movies, categories, genres, images, and trailers — with a **user-facing discovery and review experience**. Users can browse the latest releases, filter by category or genre, watch trailers, read reviews, rate movies, and comment, all before deciding whether to book a ticket.
+The platform pairs an **admin-managed content catalog** — movies, categories, genres, images, and trailers — with a **user-facing discovery and review experience**. Users can browse the latest releases, filter by category or genre, then watch the trailer, read the reviews, check the ratings, and read the comment section to see what other users have expressed — and use all of that to decide whether or not to take the ticket.
 
 Admins maintain the source of truth for movie content. Users layer opinions, ratings, and discovery habits on top of it.
 
@@ -41,14 +42,18 @@ Admin-curated movie catalog
             ↓
 Browsable categories, genres, and trailers
             ↓
-Ratings, reviews, and comments from users
+Watch the trailer
             ↓
-Wishlist and informed watch decisions
+Read the reviews
             ↓
-Ticket purchase
+Check the ratings
+            ↓
+Read the comment section (other users' opinions)
+            ↓
+Decide: take the ticket, or not
 ```
 
-The admin side keeps content accurate and organized. The user side turns that content into a decision-making tool.
+The admin side keeps content accurate and organized. The user side walks through trailer, reviews, ratings, and community comments to reach an informed go/no-go decision on the ticket.
 
 ---
 
@@ -193,6 +198,6 @@ flutter run
 
 MovieReviewHub is an actively developed Flutter application implementing the full user and admin experience described above: movie discovery, ratings, reviews, wishlist, and a complete admin control panel for content management.
 
-This project is open source and available under the MIT License.
+This is a private repository. All rights are reserved.
 
 > **Admin curates the catalog. Users decide what's worth watching.**
