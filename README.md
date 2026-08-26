@@ -1,79 +1,89 @@
-# 🎬 MovieReviewHub
+# MovieReviewHub
 
 <p align="center">
-  <img src="assets/Screenshot_2024-12-28_142342-removebg-preview.png" width="180" alt="MovieReviewHub Logo">
+  <img src="assets/logo.png" width="180" alt="MovieReviewHub Logo">
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/status-active-brightgreen" alt="Project Status">
+  <img src="https://img.shields.io/badge/platform-Flutter-02569B?logo=flutter&logoColor=white" alt="Platform">
+  <img src="https://img.shields.io/badge/language-Dart-0175C2?logo=dart&logoColor=white" alt="Language">
+  <img src="https://img.shields.io/badge/database-Hive-FFA500" alt="Database">
+  <img src="https://img.shields.io/badge/license-private-lightgrey" alt="License">
+</p>
 
-
----
-
-## 📱 About the Project
-
-**MovieReviewHub** is a Flutter-based movie review application designed to help users discover the latest movies and make better decisions before watching a movie.
-
-The application is managed by an **Admin**, who can manage movie-related content.
-
-Users can explore the latest movies, watch trailers, view ratings, read reviews, add their own ratings, and express their opinions through the comment section.
-
-After exploring the movie information, users can decide whether they want to watch the movie and purchase a ticket.
+<p align="center">
+A Flutter-based movie discovery and review application that helps users decide what to watch — powered by an admin-curated content catalog and a community review layer.
+</p>
 
 ---
 
-##  Features
+## Overview
 
-###  User Features
+MovieReviewHub is a mobile-first movie review application built to solve a familiar problem: deciding what to watch, and whether it's worth watching, before committing the time.
 
--  Explore the latest movies
--  Search for movies
--  Browse movies by categories
--  Browse movies by genres
--  Watch movie trailers
--  View movie ratings
--  Add your own rating
--  Read movie reviews
--  Express opinions through comments
--  Add movies to wishlist
--  Manage user account
--  Manage application settings
+The platform pairs an **admin-managed content catalog** — movies, categories, genres, images, and trailers — with a **user-facing discovery and review experience**. Users can browse the latest releases, filter by category or genre, watch trailers, read reviews, rate movies, and comment, all before deciding whether to book a ticket.
 
-###  Admin Features
+Admins maintain the source of truth for movie content. Users layer opinions, ratings, and discovery habits on top of it.
 
--  Manage movies
--  Manage movie categories
--  Manage movie genres
--  Add and update movie information
--  Add and manage movie images
--  Add movie trailers
--  Delete movie content
--  Manage content through the control panel
+> **Admin curates the catalog. Users decide what's worth watching.**
 
 ---
 
-##  Technologies Used
+## The Problem and the Solution
 
-| Technology | Purpose |
+Picking a movie usually means jumping between trailers, ratings sites, and review threads scattered across different apps — a slow process with no single reliable source.
+
+MovieReviewHub consolidates that flow into one app:
+
+```
+Admin-curated movie catalog
+            ↓
+Browsable categories, genres, and trailers
+            ↓
+Ratings, reviews, and comments from users
+            ↓
+Wishlist and informed watch decisions
+            ↓
+Ticket purchase
+```
+
+The admin side keeps content accurate and organized. The user side turns that content into a decision-making tool.
+
+---
+
+## Product Capabilities
+
+| Area | What MovieReviewHub delivers |
 |---|---|
-| **Flutter** | Cross-platform mobile application development |
-| **Dart** | Application programming language |
-| **Hive** | Local database and data persistence |
-| **Hive Flutter** | Hive integration with Flutter |
-| **Hive Generator** | Generate Hive adapters |
-| **Build Runner** | Code generation |
-| **YouTube Player Flutter** | Movie trailer playback |
-| **Image Picker** | Image selection and management |
-| **Path Provider** | Application file and directory access |
-| **Carousel Slider** | Movie/content carousel |
-| **Flutter Slidable** | Swipe actions |
-| **Smooth Page Indicator** | Page navigation indicators |
-| **Auto Size Text** | Responsive text sizing |
-| **Cupertino Icons** | iOS-style icons |
+| **Discovery** | Latest movies, search, category browsing, genre browsing |
+| **Movie details** | Trailer playback, ratings display, review reading, cast/content info |
+| **Engagement** | User-submitted ratings, comments, opinion sharing |
+| **Personalization** | Wishlist management, account management, app settings |
+| **Content administration** | Movie CRUD, category and genre management, image and trailer uploads, content deletion |
+| **Control panel** | Centralized admin dashboard for all content operations |
 
 ---
 
-##  Project Structure
+## Architecture
 
-```text
+MovieReviewHub is a Flutter application organized around a layered, feature-oriented structure that separates core infrastructure, data models, and UI features.
+
+```
+Flutter App (Dart)
+  ├── Core            Constants, local database, theming, utilities
+  ├── Model           Data models shared across features
+  ├── Routes          Navigation and route definitions
+  └── UI              Feature modules (auth, home, search, control panel, etc.)
+                  │
+                  ▼
+        Hive Local Database
+  (movies, categories, genres, ratings, reviews, wishlist)
+```
+
+### Structure
+
+```
 lib/
 │
 ├── core/
@@ -103,3 +113,86 @@ lib/
 │   └── wishlist/
 │
 └── main.dart
+```
+
+### Architectural Principles
+
+- Core utilities, theming, and database access are isolated from feature UI.
+- Each feature lives under `ui/` as a self-contained module (auth, home, search, wishlist, control panel, etc.).
+- Data models are centralized under `model/` and shared across features.
+- Navigation is centralized under `routes/` rather than scattered through widgets.
+- Local persistence is handled through Hive, keeping the app fully functional offline for cached content.
+- Admin-only flows (`control_panel/`) are separated from general user-facing flows.
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| **Flutter** | Cross-platform mobile application development |
+| **Dart** | Application programming language |
+| **Hive** | Local database and data persistence |
+| **Hive Flutter** | Hive integration with Flutter |
+| **Hive Generator** | Generate Hive adapters |
+| **Build Runner** | Code generation |
+| **YouTube Player Flutter** | Movie trailer playback |
+| **Image Picker** | Image selection and management |
+| **Path Provider** | Application file and directory access |
+| **Carousel Slider** | Movie/content carousel |
+| **Flutter Slidable** | Swipe actions |
+| **Smooth Page Indicator** | Page navigation indicators |
+| **Auto Size Text** | Responsive text sizing |
+| **Cupertino Icons** | iOS-style icons |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Flutter SDK (stable channel)
+- Dart SDK
+- Android Studio or Xcode (for device/emulator builds)
+- A connected device or emulator
+
+### Installation
+
+```bash
+# Clone the repository
+git clone <repository-url>
+
+# Enter the project
+cd MovieReviewHub
+
+# Install dependencies
+flutter pub get
+
+# Generate Hive adapters
+flutter pub run build_runner build --delete-conflicting-outputs
+
+# Run the app
+flutter run
+```
+
+### Useful Commands
+
+| Command | Purpose |
+|---|---|
+| `flutter pub get` | Install project dependencies |
+| `flutter pub run build_runner build --delete-conflicting-outputs` | Generate Hive type adapters |
+| `flutter run` | Run the app on a connected device/emulator |
+| `flutter build apk` | Build a release Android APK |
+| `flutter build ios` | Build a release iOS binary |
+| `flutter analyze` | Static analysis and lint checks |
+| `flutter test` | Run automated tests |
+
+---
+
+## Project Status
+
+MovieReviewHub is an actively developed Flutter application implementing the full user and admin experience described above: movie discovery, ratings, reviews, wishlist, and a complete admin control panel for content management.
+
+This is a private repository. All rights are reserved.
+
+> **Admin curates the catalog. Users decide what's worth watching.**
