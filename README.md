@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/platform-Flutter-02569B?logo=flutter&logoColor=white" alt="Platform">
   <img src="https://img.shields.io/badge/language-Dart-0175C2?logo=dart&logoColor=white" alt="Language">
   <img src="https://img.shields.io/badge/database-Hive-FFA500" alt="Database">
-  <img src="https://img.shields.io/badge/license-private-lightgrey" alt="License">
+ 
 </p>
 
 <p align="center">
@@ -193,3 +193,6 @@ flutter run
 
 MovieReviewHub is an actively developed Flutter application implementing the full user and admin experience described above: movie discovery, ratings, reviews, wishlist, and a complete admin control panel for content management.
 
+This project is open source and available under the MIT License.
+
+> **Admin curates the catalog. Users decide what's worth watching.**
