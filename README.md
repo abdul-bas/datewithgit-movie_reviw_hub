@@ -1,7 +1,7 @@
 # MovieReviewHub
 
 <p align="center">
-  <img src="assets/logo.png" width="180" alt="MovieReviewHub Logo">
+  <img src="assets/Screenshot_2024-12-28_142342-removebg-preview.png" width="180" alt="MovieReviewHub Logo">
 </p>
 
 <p align="center">
@@ -193,6 +193,3 @@ flutter run
 
 MovieReviewHub is an actively developed Flutter application implementing the full user and admin experience described above: movie discovery, ratings, reviews, wishlist, and a complete admin control panel for content management.
 
-This is a private repository. All rights are reserved.
-
-> **Admin curates the catalog. Users decide what's worth watching.**
