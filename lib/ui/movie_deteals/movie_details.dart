@@ -6,6 +6,7 @@ import 'package:first_project/routes/pop_up.dart';
 import 'package:first_project/ui/common/container_widget.dart';
 import 'package:first_project/ui/common/text_widget.dart';
 import 'package:flutter/material.dart';
+
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 class MovieDetailsScreen extends StatefulWidget {
@@ -126,25 +127,29 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                     ),
                   ),
                   SliverToBoxAdapter(
-                    child: ValueListenableBuilder(
-                      valueListenable: isVisible,
-                      builder: (context, visible, child) {
-                        return Visibility(
-                          visible: visible,
-                          maintainState: true,
-                          child: MovieDetails(
-                            isVisible: isVisible,
-                            model: model,
-                            usermodel: usermodel,
-                            height: height,
-                            currentIndex: currentIndex,
-                            onRatingChanged: (i) =>
-                                setState(() => currentIndex = i),commentController: commentController,
-                          ),
-                        );
-                      },
-                    ),
-                  ),
+  child: ValueListenableBuilder<bool>(
+    valueListenable: isVisible,
+    builder: (context, visible, child) {
+      if (!visible) {
+        return const SizedBox.shrink();
+      }
+
+      return MovieDetails(
+        isVisible: isVisible,
+        model: model,
+        usermodel: usermodel,
+        height: height,
+        currentIndex: currentIndex,
+        onRatingChanged: (i) {
+          setState(() {
+            currentIndex = i;
+          });
+        },
+        commentController: commentController,
+      );
+    },
+  ),
+),
                  
                 ],
               );
