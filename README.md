@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/language-Dart-0175C2?logo=dart&logoColor=white" alt="Language">
   <img src="https://img.shields.io/badge/database-Hive-FFA500" alt="Database">
   <img src="https://img.shields.io/badge/license-private-lightgrey" alt="License">
-  <img src="https://img.shields.io/github/last-commit/your-username/MovieReviewHub" alt="Last Commit">
+ 
 </p>
 
 <p align="center">
